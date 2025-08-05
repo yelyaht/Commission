@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commission Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2em;
+      background-color: #f0f8ff;
+      color: #333;
+    }
+    .report {
+      background-color: #fff;
+      padding: 1.5em;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      max-width: 600px;
+      margin: auto;
+    }
+    h1 {
+      color: #004080;
+    }
+  </style>
+</head>
+<body>
+  <script>
+    let username = prompt("Please enter your name:");
+    let subtotal = 0;
+    let input;
+
+    do {
+      input = prompt("Enter a sale amount (or type 'Done' to finish):");
+
+      if (input !== null && input.toLowerCase() !== "done") {
+        let sale = parseFloat(input);
+
+        if (!isNaN(sale) && sale > 0) {
+          subtotal += sale;
+        }
+      }
+
+    } while (input !== null && input.toLowerCase() !== "done");
+
+    let commissionRate = 0;
+
+    if (subtotal >= 1000) {
+      commissionRate = 0.15;
+    } else if (subtotal >= 500) {
+      commissionRate = 0.10;
+    } else if (subtotal > 0) {
+      commissionRate = 0.05;
+    }
+
+    let commission = subtotal * commissionRate;
+    let totalEarnings = subtotal + commission;
+
+    document.write(`
+      <div class="report">
+        <h1>Hello ${username}, Here is your Weekly Commission Report.</h1>
+        <p>Your sales total is $${subtotal.toFixed(2)}, so your commission rate is ${(commissionRate * 100).toFixed(2)}%</p>
+        <p>Your total commission is $${commission.toFixed(2)}.</p>
+        <p>Your total earnings are $${totalEarnings.toFixed(2)}</p>
+      </div>
+    `);
+  </script>
+</body>
+</html>
